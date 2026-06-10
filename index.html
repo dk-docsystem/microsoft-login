@@ -1,23 +1,137 @@
 <!DOCTYPE html>
-<html lang='da'><head><meta charset='UTF-8'>
-<title>Microsoft 365 – Log ind</title>
-<style>
-  body { font-family: 'Segoe UI', sans-serif; background: #f3f3f3;
-         display: flex; justify-content: center; padding-top: 80px; }
-  .box { background: white; padding: 44px 40px; width: 400px;
-         box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
-  img { width: 108px; margin-bottom: 16px; }
-  h2 { font-size: 24px; font-weight: 600; margin-bottom: 4px; }
-  p  { color: #666; font-size: 13px; margin-bottom: 20px; }
-  input { width: 100%; padding: 10px; border: 1px solid #ccc;
-          box-sizing: border-box; margin-bottom: 14px; font-size: 15px; }
-  button { background: #0067b8; color: white; width: 100%;
-           padding: 10px; border: none; font-size: 16px; cursor: pointer; }
-</style></head><body>
-<div class='box'>
-  <h2>Log ind</h2>
-  <p>Brug din organisations-konto for at fortsætte.</p>
-  <input type='email' placeholder='E-mailadresse' />
-  <input type='password' placeholder='Adgangskode' />
-  <button type='button'>Næste</button>
-</div></body></html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log på din Microsoft-konto</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f2f2f2;
+            background-image: url('https://msauth.net');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .login-box {
+            background: #ffffff;
+            padding: 44px;
+            width: 100%;
+            max-width: 440px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            min-height: 338px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .logo-squares {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2px;
+            width: 18px;
+            height: 18px;
+            margin-right: 4px;
+        }
+        .square { width: 8px; height: 8px; }
+        .red { background-color: #f25022; }
+        .green { background-color: #7fba00; }
+        .blue { background-color: #00a4ef; }
+        .yellow { background-color: #ffb900; }
+        .logo-text {
+            font-size: 16px;
+            font-weight: 600;
+            color: #737373;
+        }
+        h1 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #1b1b1b;
+            margin: 0 0 12px 0;
+        }
+        input[type="email"] {
+            width: 100%;
+            padding: 6px 10px;
+            border: none;
+            border-bottom: 1px solid #666666;
+            font-size: 15px;
+            outline: none;
+            margin-bottom: 16px;
+            margin-top: 12px;
+        }
+        input[type="email"]:focus {
+            border-bottom: 2px solid #0067b8;
+            padding-bottom: 5px;
+        }
+        .links {
+            font-size: 13px;
+            color: #0067b8;
+            margin-bottom: 24px;
+        }
+        .links a {
+            color: #0067b8;
+            text-decoration: none;
+        }
+        .links a:hover {
+            text-decoration: underline;
+        }
+        .btn-container {
+            display: flex;
+            justify-content: flex-end;
+        }
+        .btn-primary {
+            background-color: #0067b8;
+            color: white;
+            border: none;
+            padding: 6px 20px;
+            font-size: 15px;
+            cursor: pointer;
+            min-width: 108px;
+        }
+        .btn-primary:hover {
+            background-color: #005da6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-box">
+        <!-- Microsoft Logo -->
+        <div class="logo">
+            <div class="logo-squares">
+                <div class="square red"></div>
+                <div class="square green"></div>
+                <div class="square blue"></div>
+                <div class="square yellow"></div>
+            </div>
+            <span class="logo-text">Microsoft</span>
+        </div>
+
+        <!-- Overskrift -->
+        <h1>Log på</h1>
+
+        <!-- Input felt -->
+        <form onsubmit="event.preventDefault(); alert('Dette er en lokal demo. Ingen data sendes.');">
+            <input type="email" placeholder="Mailadresse, telefon eller Skype" required>
+            
+            <div class="links">
+                Har du ikke en konto? <a href="#">Opret en.</a>
+            </div>
+            
+            <!-- Knapper -->
+            <div class="btn-container">
+                <button type="submit" class="btn-primary">Næste</button>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>
